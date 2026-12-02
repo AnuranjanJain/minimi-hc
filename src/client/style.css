@@ -1,0 +1,62 @@
+:root{font-family:system-ui,sans-serif;color:#243129;background:#fafaf7;font-synthesis:none;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0}
+button,textarea{font:inherit}
+button,a{touch-action:manipulation}
+button{cursor:pointer}
+a{color:#24563e;text-underline-offset:3px}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid #47785a;outline-offset:3px}
+button:disabled{cursor:wait;opacity:.6}
+.layout{display:grid;grid-template-columns:242px minmax(0,1fr);min-height:100dvh}
+.sidebar{background:#eff2ea;border-right:1px solid #dde3d9;padding:23px 16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;margin:0 3px 26px}
+.mark{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#264b38;color:#fff;font-family:Georgia,serif;font-size:21px}
+.secondary{background:#fff;border:1px solid #cdd7ca;color:#293c30;padding:9px 13px;border-radius:9px;font-weight:600}
+.sidebar .secondary{width:100%;text-align:left}
+nav{display:grid;gap:4px;margin-top:20px}
+.history-item{border:0;background:transparent;text-align:left;color:#455349;padding:9px;border-radius:7px;overflow-wrap:anywhere;font-size:.88rem}
+.history-item:hover,.history-item[aria-current]{background:#e0e8dc;color:#23382b}
+main{min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh}
+.topbar{border-bottom:1px solid #e1e8df;padding:15px 24px;display:flex;justify-content:space-between;gap:8px;font-weight:600}
+#mode{color:#506156;font-weight:500;font-size:.85rem}
+.scroll{overflow:auto;padding:26px 24px}
+.welcome,.thread,.compose{max-width:780px;width:100%;margin-inline:auto}
+.welcome{padding:clamp(34px,10vh,110px) 0 36px}
+h1{font:500 clamp(2rem,6vw,3.8rem)/1.05 Georgia,serif;letter-spacing:-.045em;margin:0 0 16px}
+.welcome p{color:#506156;margin:0 0 22px;line-height:1.55}
+.examples{display:flex;flex-wrap:wrap;gap:8px}
+.thread{display:grid;gap:18px;padding-bottom:18px}
+.message{min-width:0;overflow-wrap:anywhere;background:#fff;border:1px solid #e3e7df;border-radius:15px;padding:16px 19px}
+.message.user{justify-self:end;background:#ecf2e8;max-width:85%}
+.message:target,.source:target{outline:2px solid #628365}
+.byline,.sample-label{font-size:.78rem;color:#536258;margin:0 0 8px}
+.sample-label{margin-top:12px}
+.prose{white-space:pre-wrap;line-height:1.65;margin:0}
+.finding{background:#f7f9f5;border:1px solid #e2e8df;border-radius:9px;margin-top:10px;padding:10px 12px}
+.finding p{margin:7px 0;line-height:1.5}
+.finding-title{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.finding-category{margin-top:9px;padding-top:8px;border-top:1px solid #e2e8df}
+.finding-category p{white-space:pre-line}
+.finding-status,.finding-link{font-size:.78rem}
+.finding-status{border:1px solid #d7e2d5;border-radius:99px;padding:3px 8px;color:#315740}
+.finding-link{margin-right:10px}
+.recall{background:#f7f8f5;border-left:2px solid #7c9b82;padding:8px 10px;margin-top:12px;display:grid;gap:4px;font-size:.86rem}
+.recall span{color:#536258}
+.sources{font-size:.86rem;margin-top:15px}
+.sources summary{cursor:pointer;color:#315740}
+.source{margin-top:8px;padding:8px 10px;background:#f7f8f5;border-radius:7px}
+.source p{margin:4px 0 0;color:#516055;line-height:1.5}
+.source .source-date{font-size:.75rem}
+.compose{padding:0 24px 18px}
+#status{font-size:.85rem;color:#506156;min-height:1.2em;margin:4px 0}
+form{border:1px solid #ced9cb;background:#fff;border-radius:14px;display:flex;align-items:center;padding:8px;gap:9px}
+textarea{resize:vertical;flex:1;min-width:0;max-height:28vh;border:0;padding:8px;background:transparent;color:inherit}
+#send{background:#264b38;color:#fff;border:0;border-radius:9px;padding:9px 13px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:680px){
+  .layout{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);height:100dvh}
+  .sidebar{padding:9px 12px;display:flex;gap:12px;align-items:center;overflow:auto;border-right:0;border-bottom:1px solid #d9e2d7}
+  .brand{flex:none;margin:0}.sidebar .secondary{width:auto;flex:none}
+  nav{margin:0;display:flex}.history-item{min-width:128px}
+  main{height:auto;min-height:0}.scroll,.topbar{padding-inline:13px}.compose{padding-inline:13px}
+}

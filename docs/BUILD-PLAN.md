@@ -2,7 +2,7 @@
 
 ## 1. Ground the project in one complete flow
 
-Build the Node.js 24 development entry point, a minimal React chat UI, an Express API, and SQLite migrations. Seed a fixed Postgres-hosting conversation with three vendors. Implement exact date lookup and cross-chat retrieval. Retrieve the same original message IDs after a process restart.
+Build the Node.js 24 development entry point, a minimal browser UI, a Node HTTP API, and SQLite schema setup. Seed a fixed Postgres-hosting conversation with three vendors. Implement exact date lookup and cross-chat retrieval. Retrieve the same original message IDs after a process restart.
 
 Add the model and web-search adapters, using one model and one search provider for the first live run. Persist the evidence used in an answer. Complete the dated follow-up with one confirmed price change, one comparable stable price, and one unavailable baseline.
 

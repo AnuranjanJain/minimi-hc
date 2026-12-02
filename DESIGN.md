@@ -1,25 +1,19 @@
 # Design
 
-## What it does
+A conversational agent that can reopen a past answer and check whether it still holds. When asked what changed since Monday, it recovers the user's original shortlist, searches the web for each selected product, and links its findings to the earlier chat and the evidence.
 
-A conversational agent with one external tool, web search. It answers ordinary research questions and can revisit a previous answer. When asked what changed since Monday, it recovers the exact conversation and entities, checks fresh sources, and links the findings to both the earlier chat and the supporting evidence.
+[![Agent flow from dated recall to parallel web search, with separate pricing and release evidence checks](docs/figures/design-overview.png)](docs/figures/design-overview.png)
 
-## How it works
+[System diagram](docs/figures/architecture.png) · [Turn sequence](docs/ARCHITECTURE.md#dated-recheck-sequence) · [Storage diagram](docs/ARCHITECTURE.md#storage-and-interfaces) · [CRM evidence matrix](docs/figures/crm-evidence.png) · [Latency targets](docs/figures/latency-targets.png)
 
-A TypeScript controller routes turns through direct chat, history lookup, current research, or re-verification. SQLite stores original messages with timestamps and evidence excerpts attached to research answers. Explicit dates use an indexed lookup in the user's time zone. Topic references use full-text retrieval and neighboring turns. The model interprets fuzzy references and writes the answer.
+## Why this architecture
 
-The controller makes bounded parallel searches through one web-search adapter. Change checks look for current facts and dated events. The app validates evidence references and structured comparisons before rendering citations. A current price establishes today's value. A price change additionally needs a comparable baseline or direct dated evidence of the change.
-
-## Why this design
-
-The transcript preserves what the user actually asked. Saving the source excerpt when first answering preserves the evidence available at that time, including text a vendor may later overwrite. Code owns entity coverage, search budgets, date calculations, and factual comparison rules. The model handles interpretation and synthesis through a replaceable interface. Exact recall can complete without a model or web request.
+SQLite keeps the original messages, dates, explicit shortlists, and source excerpts. Exact recall can return directly from the transcript. The model interprets ambiguous references and synthesizes research. The Node controller owns search budgets and vendor coverage. Code checks price terms and dated release evidence before rendering change findings. Saving the original excerpt makes a later comparison possible even if the vendor edits the page.
 
 ## Alternatives considered
 
-A recent-history prompt is the baseline for measuring architecture gains. Hosted search simplifies setup, while a dedicated search adapter gives the controller visibility into source coverage and query deadlines. Embedding retrieval could improve paraphrase recall. SQLite timestamps and full-text search are the first implementation because the examples depend strongly on dates, known topics, and named entities.
+A recent-history prompt is a useful baseline, but it can lose an older selection or price. Hosted search simplifies setup, while the dedicated adapter lets the controller inspect per-vendor coverage and handle partial failures. Full-text search with timestamp indexes keeps recall local. Embeddings would be worth testing if paraphrases regularly miss the right conversation.
 
 ## Verification and another week
 
-Test fixed scenarios for exact recall, changed pricing, conflicting sources, and absent baselines. Run live comparisons against a same-provider baseline, ChatGPT Search, and Perplexity. Measure evidence support, entity coverage, and latency. Select the default model and search provider from controlled comparisons. With another week, use evaluation failures to choose between better paraphrase retrieval and better historical evidence discovery.
-
-*Design proposal. Performance and benchmark results will be added after implementation.*
+Fixed tests cover dated recall, shortlist preservation, pricing mismatches, stale releases, and partial search failure. Live provider selection and performance comparisons are pending. With another week, I’d judge live cases against a same-provider baseline and use the failures to prioritize better paraphrase recall or historical evidence discovery.

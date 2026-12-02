@@ -20,7 +20,7 @@ The challenge allows one external tool, web search. The application owns and rea
 | Web-search adapter | Return normalized source URLs, titles, excerpts, optional publication dates, and retrieval times |
 | Comparison rules | Align entities and price dimensions, require evidence for change claims, and report incomplete coverage |
 
-Use TypeScript on Node.js 24, Express for the API, React/Vite for the UI, and SQLite via `node:sqlite` with FTS5. Keep one server process for the local evaluation setup. Start without an embedding service. Record paraphrase misses and use them to decide if semantic retrieval earns its extra complexity. [Node SQLite](https://nodejs.org/api/sqlite.html) · [SQLite FTS5](https://sqlite.org/fts5.html)
+The first milestone uses JavaScript modules on Node.js 24, the built-in HTTP server, a browser UI served from the same process, and SQLite via `node:sqlite` with FTS5. The single-process setup has zero package dependencies and works offline for the seeded example. Record paraphrase misses and use them to decide if semantic retrieval earns its extra complexity. [Node SQLite](https://nodejs.org/api/sqlite.html) · [SQLite FTS5](https://sqlite.org/fts5.html)
 
 ## Turn pipeline
 
@@ -79,6 +79,50 @@ sequenceDiagram
 Price dimensions include vendor, product, plan, region, currency, billing interval, billing commitment when stated, and unit such as per seat. Distinguish effective date, publication date, and retrieval time. An undated current pricing page can establish a present value. Page metadata alone cannot establish when a change took effect. Treat “something big” as relevance to the user's described use case and explain that judgment with the release evidence.
 
 ## Storage and interfaces
+
+The current SQLite schema keeps findings and source excerpts in the message payload. The full-text index supports topic recall and the timestamp index supports exact-date lookup.
+
+```mermaid
+erDiagram
+    BROWSER_PROFILE ||--o{ CONVERSATION : "owns via cookie ID"
+    CONVERSATION ||--o{ MESSAGE : contains
+    MESSAGE ||--o| MESSAGE_PAYLOAD : "carries structured data"
+    MESSAGE_PAYLOAD ||--o{ SOURCE_EXCERPT : stores
+    MESSAGE_PAYLOAD ||--o{ FINDING : stores
+    FINDING }o--o{ SOURCE_EXCERPT : "cites by ID"
+    CONVERSATION {
+        string id PK
+        string profile
+        string title
+    }
+    MESSAGE {
+        string id PK
+        string conversation FK
+        string role
+        string text
+        integer at
+        string payload "JSON"
+    }
+    MESSAGE_PAYLOAD {
+        string shortlist "user selection"
+        string prices "validated observations"
+        string recall "original message references"
+    }
+    SOURCE_EXCERPT {
+        string id
+        string url
+        string excerpt
+        integer retrievedAt
+    }
+    FINDING {
+        string vendor
+        string kind
+        string status
+        string sourceIds
+    }
+```
+
+**Planned logical records**
 
 | Record | Key fields |
 | --- | --- |

@@ -76,6 +76,42 @@ def save(fig, name):
     plt.close(fig)
 
 
+def reviewer_overview():
+    fig, ax = canvas(
+        613, "From prior conversation to a verified change",
+        "The application owns memory, search coverage, and evidence checks. Web search is the only external tool.",
+    )
+    xs = [64, 460, 856, 1252]
+    w = 284
+    top = 182
+    for x, title, detail, accent, fill in [
+        (xs[0], "User follow-up", ["Date, topic, or shortlist"], BLUE, WHITE),
+        (xs[1], "Recall baseline", ["SQLite history and excerpts"], AMBER, AMBER_WASH),
+        (xs[2], "Search in parallel", ["Pricing and release sources"], BLUE, BLUE_WASH),
+        (xs[3], "Cited answer", ["Earlier chat and web evidence"], TEAL, TEAL_WASH),
+    ]:
+        card(ax, x, top, w, 124, title, detail, accent, fill)
+    for index, label in enumerate(["resolve", "recheck", "assemble"]):
+        left, right = xs[index] + w, xs[index + 1]
+        arrow(ax, (left, 248), (right, 248))
+        caption(ax, (left + right) / 2, 228, label)
+    text(ax, 64, 355, "Checks for a dated follow-up", 19, INK, "bold")
+    checks = [
+        (64, "Scope", "Respect the saved shortlist", "Return one outcome per requested check."),
+        (563, "Pricing", "Compare equivalent terms", "Check currency, amount, and billing in the quote."),
+        (1062, "Releases", "Verify the event date", "Check that the quoted date falls after the baseline."),
+    ]
+    for x, label, title, detail in checks:
+        box(ax, x, 387, 474, 140)
+        text(ax, x + 22, 419, label, 12, TEAL, "bold")
+        text(ax, x + 22, 453, title, 17, INK, "bold")
+        text(ax, x + 22, 489, detail, 12, MUTED)
+    text(ax, 64, 568,
+         "Exact recall can return directly from SQLite. A failed vendor lookup appears under that vendor's result.",
+         13, MUTED)
+    save(fig, "design-overview.png")
+
+
 def architecture():
     fig, ax = canvas(
         1010, "How a dated follow-up becomes a cited answer",
@@ -226,6 +262,7 @@ def latency():
 
 
 if __name__ == "__main__":
+    reviewer_overview()
     architecture()
     crm_evidence()
     latency()

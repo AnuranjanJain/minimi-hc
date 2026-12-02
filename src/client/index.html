@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Minimi Research Chat</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="mark" aria-hidden="true">m</span><span>Minimi Research</span></div>
+      <button class="secondary" id="new-chat" type="button">+ New chat</button>
+      <nav aria-label="Conversation history" id="conversations"></nav>
+    </aside>
+    <main>
+      <header class="topbar"><span>Research chat</span><span id="mode"></span></header>
+      <div class="scroll" id="scroll">
+        <section class="welcome" id="welcome">
+          <h1>Pick up where you left off.</h1>
+          <p>Search the web, recall an earlier chat, or check what’s changed since your last answer.</p>
+          <div class="examples">
+            <button class="secondary" data-demo="crm" type="button">Try the five-CRM recheck <span aria-hidden="true">↗</span></button>
+            <button class="secondary" data-demo="postgres" type="button">Try the Postgres pricing example <span aria-hidden="true">↗</span></button>
+          </div>
+        </section>
+        <section id="messages" class="thread" aria-label="Messages"></section>
+      </div>
+      <div class="compose">
+        <p id="status" aria-live="polite"></p>
+        <form id="composer">
+          <label for="prompt" class="sr-only">Message</label>
+          <textarea id="prompt" rows="2" maxlength="5000" placeholder="Ask a question or follow up on an earlier chat…" required></textarea>
+          <button id="send" type="submit">Send <span aria-hidden="true">↑</span></button>
+        </form>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
